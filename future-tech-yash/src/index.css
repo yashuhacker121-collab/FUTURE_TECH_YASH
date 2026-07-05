@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Orbitron", sans-serif;
+  --font-tech: "Rajdhani", sans-serif;
+
+  --color-cyber-black: #030306;
+  --color-cyber-dark: #080914;
+  --color-cyber-card: rgba(10, 11, 28, 0.7);
+  --color-cyber-blue: #00f0ff;
+  --color-cyber-purple: #bd00ff;
+  --color-cyber-green: #39ff14;
+  --color-cyber-orange: #ff6a00;
+  --color-cyber-red: #ff0055;
+  --color-cyber-yellow: #ffe600;
+  
+  --animate-glow-pulse: glow-pulse 3s infinite alternate;
+  --animate-scanline: scanline 8s linear infinite;
+  --animate-cyber-pulse: cyber-pulse 2s infinite;
+  --animate-grid-move: grid-move 20s linear infinite;
+}
+
+@keyframes glow-pulse {
+  0% {
+    text-shadow: 0 0 4px rgba(0, 240, 255, 0.4), 0 0 12px rgba(0, 240, 255, 0.2);
+  }
+  100% {
+    text-shadow: 0 0 12px rgba(0, 240, 255, 0.8), 0 0 24px rgba(189, 0, 255, 0.6), 0 0 4px rgba(0, 240, 255, 0.5);
+  }
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes cyber-pulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(0, 240, 255, 0.4), inset 0 0 4px rgba(0, 240, 255, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(189, 0, 255, 0.7), inset 0 0 8px rgba(189, 0, 255, 0.4);
+  }
+}
+
+@keyframes grid-move {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 40px 40px;
+  }
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Custom cyber helper styles */
+.cyber-glow-blue {
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.25);
+  border: 1px solid rgba(0, 240, 255, 0.4);
+}
+
+.cyber-glow-purple {
+  box-shadow: 0 0 15px rgba(189, 0, 255, 0.25);
+  border: 1px solid rgba(189, 0, 255, 0.4);
+}
+
+.cyber-glow-green {
+  box-shadow: 0 0 15px rgba(57, 255, 20, 0.25);
+  border: 1px solid rgba(57, 255, 20, 0.4);
+}
+
+.cyber-glow-orange {
+  box-shadow: 0 0 15px rgba(255, 106, 0, 0.25);
+  border: 1px solid rgba(255, 106, 0, 0.4);
+}
+
+.cyber-glow-red {
+  box-shadow: 0 0 15px rgba(255, 0, 85, 0.25);
+  border: 1px solid rgba(255, 0, 85, 0.4);
+}
+
+.cyber-grid-bg {
+  background-size: 40px 40px;
+  background-image: linear-gradient(to right, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+}
+
+.cyber-scanner {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0, 240, 255, 0.15) 50%,
+    transparent
+  );
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030306;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0d0e26;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 240, 255, 0.3);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.6);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
